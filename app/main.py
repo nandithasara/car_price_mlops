@@ -1,20 +1,19 @@
 from fastapi import FastAPI, HTTPException
 import joblib
 import pandas as pd
-from fastapi import FastAPI
 
+# Create one FastAPI instance only
 app = FastAPI()
 
+# ✅ Root route to verify deployment
 @app.get("/")
 def read_root():
     return {"message": "🚗 Car Price Prediction API is running successfully!"}
 
-
-app = FastAPI()
-
-# Load the full pipeline
+# ✅ Load the trained model
 model = joblib.load("car_price_model.pkl")
 
+# ✅ Prediction endpoint
 @app.post("/predict/")
 def predict(
     year: int,
@@ -26,7 +25,7 @@ def predict(
     owner: int
 ):
     try:
-        # Prepare input as a dataframe
+        # Prepare input as a DataFrame
         input_data = pd.DataFrame([{
             "Year": year,
             "Present_Price": present_price,
@@ -37,12 +36,13 @@ def predict(
             "Owner": owner
         }])
 
-        # Predict
+        # Make prediction
         prediction = model.predict(input_data)[0]
         return {"Predicted Selling Price": round(float(prediction), 2)}
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 
 
