@@ -1,6 +1,14 @@
 from fastapi import FastAPI, HTTPException
 import joblib
 import pandas as pd
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def read_root():
+    return {"message": "🚗 Car Price Prediction API is running successfully!"}
+
 
 app = FastAPI()
 
