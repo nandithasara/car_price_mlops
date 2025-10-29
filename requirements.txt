@@ -4,4 +4,10 @@ numpy
 pandas
 scikit-learn
 joblib
+Flask
+gunicorn
+pandas
+scikit-learn
+numpy
+
 
